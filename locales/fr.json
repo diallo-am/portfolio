@@ -58,6 +58,8 @@
 
   "projects.indus.title": "Système embarqué pour la supervision industrielle",
   "projects.indus.desc": "Système embarqué sécurisé de supervision de machine industrielle : capteurs ESP32 (vibration, température, puissance) publiant via MQTT/TLS vers un Raspberry Pi exécutant une détection d'anomalies basée sur LSTM, avec alertes par e-mail et tableau de bord de supervision en temps réel.",
+  "projects.vcu.title": "Simulateur de plateforme VCU",
+  "projects.vcu.desc": "Plateforme logicielle simulée de calculateur de contrôle véhicule (VCU) fonctionnant sous Linux sur un bus CAN virtuel (SocketCAN, vcan0), avec une interface DBC, une architecture C++ en couches, la gestion des états du véhicule, la gestion des défauts avec DTC, un serveur de diagnostic UDS minimal et des tests automatisés.",
   "projects.iot.title": "Système de détection d'anomalies sur télémétrie satellitaire",
   "projects.iot.desc": "Projet de groupe de développement d'un système de détection d'anomalies sur des mesures de télémétrie satellitaire, sur plateforme edge : firmware ESP32 et autoencodeur LSTM quantifié (TFLite) exposé via FastAPI sur un Raspberry Pi 5.",
   "projects.crypto.title": "VaultGCSE2 - Système de Chiffrement Hybride AES/RSA",

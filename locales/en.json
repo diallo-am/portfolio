@@ -57,6 +57,8 @@
 
   "projects.indus.title": "Embedded System for Industrial Monitoring",
   "projects.indus.desc": "Secure embedded system for industrial machine monitoring: ESP32 sensors (vibration, temperature, power) publishing over MQTT/TLS to a Raspberry Pi running LSTM-based anomaly detection, with email alerts and a real-time monitoring dashboard.",
+  "projects.vcu.title": "VCU Platform Simulator",
+  "projects.vcu.desc": "Simulated vehicle control unit (VCU) software platform running on Linux over a virtual CAN bus (SocketCAN, vcan0), with a DBC interface, layered C++ architecture, vehicle state management, fault management with DTCs, a minimal UDS diagnostic server, and automated tests.",
   "projects.iot.title": "Satellite Telemetry Anomaly Detection System",
   "projects.iot.desc": "Group project building an anomaly detection system for satellite telemetry measurements on an edge platform: ESP32 firmware and a quantized LSTM autoencoder (TFLite) served through FastAPI on a Raspberry Pi 5.",
   "projects.crypto.title": "VaultGCSE2 - Hybrid AES/RSA Encryption System",
