@@ -71,6 +71,10 @@ body {
 
 /* ============ NAVBAR ============ */
 
+.mobile-menu-header {
+    display: none;
+}
+
 nav {
     position: fixed;
     display: flex;
@@ -220,6 +224,10 @@ nav ul li a:focus-visible {
 }
 
 nav .fas {
+    display: none;
+}
+
+#menu-icon {
     display: none;
 }
 
@@ -946,6 +954,7 @@ nav .fas {
     display: flex;
     flex-direction: column;
     transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
 }
 
 .project-card:hover {
@@ -1015,11 +1024,37 @@ nav .fas {
     margin: 0;
 }
 
+.project-detail-source {
+    display: none;
+}
+
+.project-card:focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 3px;
+}
+
 .project-footer {
     padding: 0.75rem 1.25rem;
     border-top: 1px solid rgba(31, 165, 218, 0.1);
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-details-button {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--highlight);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.project-details-button:hover {
+    text-decoration: underline;
 }
 
 .gh-link {
@@ -1087,6 +1122,7 @@ nav .fas {
     height: 100%;
     object-fit: contain;
     cursor: zoom-in;
+    transform: scale(1.15);
 }
 
 .image-lightbox {
@@ -1141,6 +1177,89 @@ nav .fas {
     border-color: var(--highlight);
 }
 
+.project-detail-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(4, 12, 20, 0.86);
+}
+
+.project-detail-modal.is-visible {
+    display: flex;
+}
+
+.project-detail-dialog {
+    position: relative;
+    width: min(900px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid rgba(31, 165, 218, 0.3);
+    border-radius: 14px;
+    background: var(--box-bg);
+    color: var(--text-color);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.project-detail-dialog h2 {
+    margin: 0 48px 18px 0;
+    color: var(--text-color);
+    font-size: clamp(20px, 3vw, 28px);
+}
+
+.project-detail-dialog > img {
+    display: block;
+    width: 100%;
+    max-height: 48vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(31, 165, 218, 0.06);
+}
+
+.project-detail-stack,
+.project-detail-description {
+    margin-top: 22px;
+}
+
+.project-detail-dialog h3 {
+    margin: 0 0 10px;
+    color: var(--highlight);
+    font-size: 15px;
+}
+
+.project-detail-description p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.project-detail-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(31, 165, 218, 0.35);
+    border-radius: 50%;
+    background: var(--box-bg);
+    color: var(--text-color);
+    font-size: 26px;
+    line-height: 30px;
+    cursor: pointer;
+}
+
+.project-detail-close:hover {
+    color: var(--highlight);
+    border-color: var(--highlight);
+}
+
 @media (max-width: 680px) {
     .image-lightbox {
         padding: 24px 16px;
@@ -1150,6 +1269,19 @@ nav .fas {
     .image-lightbox-content img {
         max-width: 96vw;
         max-height: 82vh;
+    }
+
+    .project-detail-modal {
+        padding: 12px;
+    }
+
+    .project-detail-dialog {
+        max-height: 94vh;
+        padding: 20px;
+    }
+
+    .project-detail-dialog > img {
+        max-height: 38vh;
     }
 }
 
@@ -1342,11 +1474,6 @@ nav .fas {
 }
 
 /* ============ RESPONSIVE — NAV / HAMBURGER MENU ============ */
-/* Same slide-in menu behaviour for both tablet and phone, so it never
-   overflows or wraps between 768–1032px. Desktop (>1024px) keeps the
-   full horizontal nav. Menu open/closed state is driven by the
-   .menu-open class (toggled in script.js) instead of inline styles,
-   so JS and CSS can never fall out of sync. */
 
 @media only screen and (max-width: 1200px) {
     .logo {
@@ -1366,54 +1493,104 @@ nav .fas {
 
     #menu-icon {
         display: flex;
+        position: relative;
+        z-index: 1001;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        align-items: center;
+        justify-content: center;
         color: var(--text-color);
+        border: 0;
+        background: transparent;
+        cursor: pointer;
     }
 
-    #menu-icon.icon-hidden {
-        display: none;
+    #menu-icon .fas {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        font-size: 25px;
+        transition: opacity 0.2s ease, transform 0.3s ease;
     }
 
-    nav ul {
-        background: linear-gradient(180deg, rgba(24, 186, 207, 0.95) 0%, #0b40b3 100%);
+    #menu-icon .menu-toggle-close {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.65);
+    }
+
+    #menu-icon.is-open .menu-toggle-bars {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.65);
+    }
+
+    #menu-icon.is-open .menu-toggle-close {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+
+    #side_menu {
+        display: flex;
+        flex-direction: column;
         position: fixed;
         top: 0;
-        right: -260px;
-        width: 260px;
-        max-width: 80vw;
-        height: 100vh;
-        padding-top: 60px;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: 100vh;
+        max-height: 100dvh;
+        padding: 0;
         z-index: 1000;
-        transition: right 0.35s ease;
+        visibility: hidden;
+        transform: translateY(-100%);
+        transition: transform 0.35s ease, visibility 0s linear 0.35s;
+        background: var(--nav-bg);
         box-shadow: none;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        list-style: none;
     }
 
-    /* Shadow only exists while the panel is actually on screen — a
-       shadow on the closed (off-screen) element still renders and
-       bleeds a few px into the viewport since box-shadow isn't
-       clipped by its own box being off-canvas. */
-    nav ul.menu-open {
-        right: 0;
+    #side_menu.menu-open {
+        visibility: visible;
+        transform: translateY(0);
+        transition: transform 0.35s ease, visibility 0s;
         box-shadow: -4px 0 20px rgba(0, 0, 0, 0.25);
     }
 
-    nav ul li {
+    #side_menu > li {
         display: block;
-        margin: 18px 25px;
+        width: 100%;
+        margin: 0;
     }
 
-    nav ul li a {
-        color: #fff;
-        font-size: 20px;
+    #side_menu > li > a {
+        width: 100%;
+        min-height: 56px;
+        padding: 16px 6%;
+        border: 0;
+        border-bottom: 1px solid rgba(145, 190, 225, 0.25);
+        border-radius: 0;
+        color: var(--text-color);
+        font-size: 18px;
         justify-content: flex-start;
     }
 
-    nav ul .fas {
-        position: absolute;
-        top: 22px;
-        left: 25px;
-        cursor: pointer;
-        color: #fff;
+    #side_menu > .mobile-menu-header {
+        display: flex;
+        min-height: calc(64px + env(safe-area-inset-top));
+        align-items: center;
+        justify-content: space-between;
+        padding: env(safe-area-inset-top) 6% 0;
+        border-bottom: 1px solid rgba(145, 190, 225, 0.35);
+    }
+
+    .mobile-menu-header .logo {
+        font-size: 1.7rem;
     }
 
     #side_menu li.nav-utils {
@@ -1421,10 +1598,12 @@ nav .fas {
         flex-direction: row;
         flex-wrap: nowrap;
         align-items: center;
+        justify-content: space-between;
         gap: 14px;
-        margin: 18px 25px;
-        padding: 0;
-        width: auto;
+        width: 100%;
+        margin: 0 !important;
+        padding: 16px 6% calc(16px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(145, 190, 225, 0.35);
     }
 
     .nav-utils > .lang-dropdown,
@@ -1435,35 +1614,40 @@ nav .fas {
     }
 
     .lang-dropdown {
-        position: relative; /* ancre le menu déroulant au bouton FR */
-    }
-
-    .lang-dropdown,
-    #theme-toggle-wrap {
-        margin: 0 !important;
+        position: relative;
     }
 
     .lang-btn {
         background: transparent;
-        color: #fff;
+        color: var(--text-color);
         margin: 0;
     }
 
     .lang-btn svg {
-        fill: #fff;
+        fill: var(--text-color);
     }
 
-    .lang-menu {
-        background: #ffffff;
-        border: none;
+    #side_menu .lang-menu {
+        top: auto;
+        bottom: calc(100% + 8px);
+        left: 0;
         width: 140px;
         height: auto;
+        border: 1px solid rgba(145, 190, 225, 0.35);
+        background: var(--box-bg);
         box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .lang-menu li {
-        color: #222;
+    #side_menu .lang-menu li {
+        display: block;
+        width: auto;
+        margin: 0;
         padding: 8px 15px;
+        color: var(--text-color);
+    }
+
+    #side_menu .lang-menu li:hover {
+        background-color: rgba(31, 165, 218, 0.15);
     }
 
     #theme-toggle {

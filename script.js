@@ -11,6 +11,13 @@ function toggleLangMenu() {
     document.getElementById("lang-menu").classList.toggle("lang-hidden");
 }
 
+function updateCvDownloadLinks(lang) {
+    const cvPath = lang === "fr" ? "docs/CV_DIALLO_Fr.pdf" : "docs/CV_DIALLO_Eng.pdf";
+    document.querySelectorAll("[data-cv-download]").forEach(link => {
+        link.href = cvPath;
+    });
+}
+
 document.addEventListener("click", function (event) {
     const langMenu = document.getElementById("lang-menu");
     const menuButton = document.querySelector(".lang-btn");
@@ -24,6 +31,7 @@ document.addEventListener("click", function (event) {
 function setLang(lang) {
     console.log("Selected language:", lang);
     localStorage.setItem("lang", lang);
+    updateCvDownloadLinks(lang);
     document.querySelector(".lang-btn span").innerText = lang.toUpperCase();
     document.getElementById("lang-menu").classList.add("lang-hidden");
 
@@ -41,6 +49,7 @@ function setLang(lang) {
                     el.innerHTML = `[${key}]`;
                 }
             });
+            updateProjectModalContent();
         })
         .catch(error => console.error("Error loading translation:", error));
 }
@@ -122,55 +131,43 @@ var menuIcon = document.getElementById("menu-icon");
 
 function open_menu() {
     sidemenu.classList.add("menu-open");
-    menuIcon.classList.add("icon-hidden");
+    menuIcon.classList.add("is-open");
+    menuIcon.setAttribute("aria-expanded", "true");
+    menuIcon.setAttribute("aria-label", "Close menu");
 }
 
 function close_menu() {
     sidemenu.classList.remove("menu-open");
-    menuIcon.classList.remove("icon-hidden");
+    menuIcon.classList.remove("is-open");
+    menuIcon.setAttribute("aria-expanded", "false");
+    menuIcon.setAttribute("aria-label", "Open menu");
+}
+
+function toggle_menu() {
+    if (isMenuOpen()) {
+        close_menu();
+    } else {
+        open_menu();
+    }
 }
 
 function isMenuOpen() {
     return sidemenu.classList.contains("menu-open");
 }
 
-document.querySelectorAll("#side_menu a").forEach(link => {
-    link.addEventListener("click", () => {
-        if (isMenuOpen()) {
-            close_menu();
-        }
-    });
-});
-
-// Close the side menu on outside click/tap — but only while it is
-// actually open, and never for clicks on the hamburger icon itself
-// (that toggle already runs its own onclick handler).
-document.addEventListener("click", function (event) {
-    if (!isMenuOpen()) return;
-
-    const clickedInsideMenu = sidemenu.contains(event.target);
-    const clickedHamburger = menuIcon.contains(event.target);
-
-    if (!clickedInsideMenu && !clickedHamburger) {
-        close_menu();
-    }
+document.querySelectorAll("#side_menu > li > a").forEach(link => {
+    link.addEventListener("click", close_menu);
 });
 
 // Close the menu automatically if the viewport grows back into desktop size
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 1024 && isMenuOpen()) {
+    if (window.innerWidth > 1200 && isMenuOpen()) {
         close_menu();
     }
 });
 
 //----------------------scroll behaviour------------------
-// Hides/shows the fixed nav on scroll. On mobile, focusing an input
-// opens the on-screen keyboard, which the browser handles by
-// auto-scrolling the page a few pixels. That tiny automatic scroll
-// used to trigger the "hide/slide" nav animation, which looked like
-// the menu popping open. We only ignore scroll events for a brief
-// window right after a field is focused — normal scrolling while
-// typing still works exactly as before.
+
 let lastScrollTop = 0;
 const SCROLL_THRESHOLD = 8;
 let ignoreScrollUntil = 0;
@@ -253,7 +250,79 @@ form.addEventListener('submit', e => {
 const imageLightbox = document.getElementById('image-lightbox');
 const imageLightboxImage = document.getElementById('image-lightbox-img');
 const imageLightboxClose = document.querySelector('.image-lightbox-close');
-const zoomableImages = document.querySelectorAll('.project-thumb img, .cert-logo img');
+const zoomableImages = document.querySelectorAll('.cert-logo img');
+const projectDetailModal = document.getElementById('project-detail-modal');
+const projectDetailDialog = projectDetailModal.querySelector('.project-detail-dialog');
+const projectDetailTitle = document.getElementById('project-detail-title');
+const projectDetailImage = document.getElementById('project-detail-image');
+const projectDetailTags = document.getElementById('project-detail-tags');
+const projectDetailText = document.getElementById('project-detail-text');
+const projectDetailClose = projectDetailModal.querySelector('.project-detail-close');
+let projectDetailTrigger = null;
+let projectDetailReturnFocus = null;
+
+function updateProjectModalContent() {
+    if (!projectDetailModal.classList.contains('is-visible') || !projectDetailTrigger) return;
+
+    const title = projectDetailTrigger.querySelector('.project-title');
+    const detail = projectDetailTrigger.querySelector('.project-detail-source');
+    if (title && detail) {
+        projectDetailTitle.textContent = title.textContent;
+        projectDetailText.innerHTML = detail.innerHTML;
+    }
+}
+
+function openProjectDetails(card, returnFocusTo) {
+    const image = card.querySelector('.project-thumb img');
+    const title = card.querySelector('.project-title');
+    const tags = card.querySelector('.project-tags');
+    const detail = card.querySelector('.project-detail-source');
+
+    if (!image || !title || !tags || !detail) return;
+
+    projectDetailTrigger = card;
+    projectDetailReturnFocus = returnFocusTo;
+    projectDetailTitle.textContent = title.textContent;
+    projectDetailImage.src = image.currentSrc || image.src;
+    projectDetailImage.alt = image.alt;
+    projectDetailTags.innerHTML = tags.innerHTML;
+    projectDetailText.innerHTML = detail.innerHTML;
+    projectDetailModal.classList.add('is-visible');
+    projectDetailModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    projectDetailClose.focus();
+}
+
+function closeProjectDetails() {
+    projectDetailModal.classList.remove('is-visible');
+    projectDetailModal.setAttribute('aria-hidden', 'true');
+    projectDetailImage.src = '';
+    document.body.style.overflow = '';
+    if (projectDetailReturnFocus) projectDetailReturnFocus.focus();
+    projectDetailTrigger = null;
+    projectDetailReturnFocus = null;
+}
+
+document.querySelectorAll('.project-card').forEach(card => {
+    card.tabIndex = -1;
+    const footer = card.querySelector('.project-footer');
+    const detailsButton = document.createElement('button');
+    detailsButton.type = 'button';
+    detailsButton.className = 'project-details-button';
+    detailsButton.setAttribute('data-i18n', 'projects.details_button');
+    detailsButton.textContent = 'Details';
+    if (footer) footer.insertBefore(detailsButton, footer.firstChild);
+
+    detailsButton.addEventListener('click', event => {
+        event.stopPropagation();
+        openProjectDetails(card, detailsButton);
+    });
+
+    card.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a, button')) return;
+        openProjectDetails(card, card);
+    });
+});
 
 function closeImageLightbox() {
     imageLightbox.classList.remove('is-visible');
@@ -280,7 +349,17 @@ imageLightbox.addEventListener('click', event => {
 });
 
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && imageLightbox.classList.contains('is-visible')) {
-        closeImageLightbox();
+    if (event.key === 'Escape') {
+        if (projectDetailModal.classList.contains('is-visible')) {
+            closeProjectDetails();
+        } else if (imageLightbox.classList.contains('is-visible')) {
+            closeImageLightbox();
+        }
     }
 });
+
+projectDetailClose.addEventListener('click', closeProjectDetails);
+projectDetailModal.addEventListener('click', event => {
+    if (event.target === projectDetailModal) closeProjectDetails();
+});
+projectDetailDialog.addEventListener('click', event => event.stopPropagation());

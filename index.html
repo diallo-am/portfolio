@@ -66,6 +66,9 @@
             <nav id="navBar">
                 <span class="logo">DIALLO</span>
                 <ul id="side_menu">
+                    <li class="mobile-menu-header">
+                        <span class="logo">DIALLO</span>
+                    </li>
                     <li><a data-i18n="nav_home" href="#header">Home</a></li>
                     <li><a data-i18n="nav_about" href="#About">About</a></li>
                     <li><a data-i18n="nav_experience" href="#experience">Experience</a></li>
@@ -110,9 +113,11 @@
                             </button>
                         </div>
                     </li>
-                    <i id="close-icon" class="fas fa-times" onclick="close_menu()"></i>
                 </ul>
-                <i id="menu-icon" class="fas fa-bars" onclick="open_menu()"></i>
+                <button id="menu-icon" type="button" aria-label="Open menu" aria-controls="side_menu" aria-expanded="false" onclick="toggle_menu()">
+                    <i class="fas fa-bars menu-toggle-bars" aria-hidden="true"></i>
+                    <i class="fas fa-times menu-toggle-close" aria-hidden="true"></i>
+                </button>
             </nav>
     
             <div class="header-text">
@@ -130,7 +135,7 @@
                     systems, and embedded software.</p>
     
                 <div class="hero-actions">
-                    <a data-i18n="CV" href="docs/CV_DIALLO_Fr.pdf" download class="btn-hero-primary">Download CV</a>
+                    <a data-i18n="CV" data-cv-download href="docs/CV_DIALLO_Eng.pdf" download class="btn-hero-primary">Download CV</a>
                     <a data-i18n="hero.btn.projects" href="#projects" class="btn-hero-secondary">View Projects</a>
                 </div>
     
@@ -432,7 +437,8 @@
                 <div class="timeline-card">
                     <div class="timeline-header">
                         <div class="timeline-logo">
-                            <div class="timeline-initials">OT</div>
+                            <img src="images/dragos.png" alt="Dragos OT CTF" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="timeline-initials" style="display:none">OT</div>
                         </div>
                         <div class="timeline-meta">
                             <p class="timeline-role" data-i18n="experience.dragos.title">Dragos OT CTF 2026</p>
@@ -482,7 +488,7 @@
                             <p class="timeline-org" data-i18n="experience.alumni.role">Project Manager - Steering and Coordination Unit; Infrastructure and Deployment Lead</p>
                         </div>
                     </div>
-                    <p class="timeline-desc" data-i18n="experience.alumni.desc">Designed and deployed an alumni network platform for the National Scientific High School of Bobo-Dioulasso, enabling users to discover alumni journeys by specialty, field, or country, create profiles, and request exchanges with volunteer alumni. As Project Manager in the steering and coordination unit, I also led the infrastructure and deployments. <a href="https://lsnb.diallo-sec.org/" target="_blank" rel="noopener noreferrer">Visit the platform</a>.</p>
+                    <p class="timeline-desc" data-i18n="experience.alumni.desc">Designed and deployed an alumni network platform for the National Scientific High School of Bobo-Dioulasso, enabling users to discover alumni journeys by specialty, field, or country, create profiles, and request exchanges with volunteer alumni. As Project Manager in the steering and coordination unit, I also led the infrastructure and deployments.</p>
                     <div class="timeline-tags">
                         <span class="skill-tag tag-teal" data-i18n="experience.volunteering.tag">Volunteering</span>
                         <span class="skill-tag tag-teal">Infrastructure</span>
@@ -515,6 +521,7 @@
                         <span class="tag tag-purple">ADAS</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.adas.desc">Development of a traffic sign detection system using a YOLOv8 model, integrated into a Python interface.</p>
+                    <p class="project-detail-source" data-i18n="projects.adas.detail">A computer-vision application that detects and classifies road signs with a YOLOv8 model. The predictions are presented through a Python interface, with the project targeting ADAS use cases and deployment on Raspberry Pi.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/diallo-am/Traffic-Sign-Detection-Yolov8" class="gh-link">
@@ -538,6 +545,7 @@
                         <span class="tag tag-purple">MQTT/TLS</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.indus.desc">Secure embedded system for industrial machine monitoring: ESP32 sensors (vibration, temperature, power) publishing over MQTT/TLS to a Raspberry Pi running LSTM-based anomaly detection, with email alerts and a real-time monitoring dashboard.</p>
+                    <p class="project-detail-source" data-i18n="projects.indus.detail">This secure industrial-monitoring chain collects vibration, temperature and power measurements from ESP32 sensor nodes and transports them to a Raspberry Pi using MQTT over TLS. An LSTM-based anomaly detector analyzes incoming measurements, while a live dashboard and email notifications help operators identify unusual machine behavior.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://secure-iot.diallo-sec.org" class="gh-link">
@@ -561,6 +569,7 @@
                         <span class="tag tag-purple">Linux</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.vcu.desc">Simulated vehicle control unit (VCU) software platform running on Linux over a virtual CAN bus (SocketCAN, vcan0), with a DBC interface, layered C++ architecture, vehicle state management, fault management with DTCs, a minimal UDS diagnostic server, and automated tests.</p>
+                    <p class="project-detail-source" data-i18n="projects.vcu.detail">A Linux-based simulation of a vehicle control unit, with ECUs communicating over a virtual CAN bus through SocketCAN (vcan0). Its layered C++ design includes DBC-based signal handling, vehicle-state management, diagnostic trouble codes (DTCs), a minimal UDS diagnostic server and automated tests for the main behaviors.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/diallo-am/vcu-platform-sim" class="gh-link">
@@ -573,20 +582,22 @@
 
             <div class="project-card">
                 <div class="project-thumb">
-                    <img src="images/ics.png" alt="Red Team / Blue Team OT/ICS" onerror="this.style.display='none'">
-                    <svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 3 6v6c0 5.5 4 10.7 9 12 5-1.3 9-6.5 9-12V6z"/></svg>
+                    <img src="images/fpga.png" alt="Intelligent Parking System implemented in VHDL on FPGA">
+                    <svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8zM1 8h2m-2 4h2m-2 4h2m18-8h2m-2 4h2m-2 4h2M8 1v2m4-2v2m4-2v2m-8 18v2m4-2v2m4-2v2"/></svg>
                 </div>
                 <div class="project-body">
-                    <p class="project-title" data-i18n="projects.rtbt.title">Red Team / Blue Team on Industrial Infrastructure (OT/ICS)</p>
+                    <p class="project-title" data-i18n="projects.fpga.title">Intelligent Parking System with VHDL</p>
                     <div class="project-tags">
-                        <span class="tag tag-blue">Wazuh</span>
-                        <span class="tag tag-blue">Modbus TCP</span>
-                        <span class="tag tag-teal">TheHive</span>
+                        <span class="tag tag-blue">VHDL</span>
+                        <span class="tag tag-teal">FPGA</span>
+                        <span class="tag tag-purple">Quartus</span>
+                        <span class="tag tag-coral">FSM</span>
                     </div>
-                    <p class="project-desc" data-i18n="projects.rtbt.desc">Full attack simulation on a virtual industrial infrastructure (6 VMs, Oracle Cloud), inspired by Stuxnet. Red Team executed a complete kill chain against a simulated Modbus TCP PLC; Blue Team deployed and operated a full open-source SOC stack (Wazuh, ELK, TheHive, Shuffle) for real-time detection and response.</p>
+                    <p class="project-desc" data-i18n="projects.fpga.desc">FPGA-based parking management system that tracks available spaces, controls an automatic barrier and displays occupancy in real time.</p>
+                    <p class="project-detail-source" data-i18n="projects.fpga.detail">A modular VHDL design for FPGA automates parking entry and exit. A bidirectional counter tracks free spaces, while the top-level controller authorizes entry only when capacity remains and always permits exit. A finite-state machine controls the barrier and uses a passage sensor as a safety interlock to prevent closing while a vehicle is underneath. A display module converts the available-space count for a multiplexed four-digit seven-segment display. The design targets a 50 MHz FPGA clock.</p>
                 </div>
                 <div class="project-footer">
-                    <a target="_blank" rel="noopener noreferrer" href="#" class="gh-link">
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/diallo-am/Intelligent_Parking_System_with_VHDL" class="gh-link">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.165c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
                         View on GitHub
                     </a>
@@ -607,6 +618,7 @@
                         <span class="tag tag-coral">Local LLM</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.redblue.desc">Reconstruction of an OT/ICS security lab on OCI: Blue Team detection with Zeek and Wazuh on GRFICSv3 simulated chemical processplant, plus an explicitly invoked Red Team agent using a local CPU-only LLM to select and verify fixed attack techniques through the Wazuh REST API. A Tracecat workflow orchestrates the entire process with human-in-the-loop decision validation.</p>
+                    <p class="project-detail-source" data-i18n="projects.redblue.detail">This OT/ICS lab reconstructs the GRFICSv3 simulated chemical process on Oracle Cloud Infrastructure and combines network and host monitoring with Zeek and Wazuh. A deliberately invoked local-LLM agent can select from a fixed set of techniques and verify their status through the Wazuh REST API; Tracecat orchestrates the workflow with a human approval step.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://app.notion.com/p/Projet-Red-Blue-Automation-Suivi-OT-ICS-39bb2b90e61580308133ca8d249c51e0?source=copy_link" class="gh-link">
@@ -629,6 +641,7 @@
                         <span class="tag tag-teal">Gemini AI</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.soc.desc">End-to-end SOC automation pipeline connecting Wazuh, DFIR-IRIS, n8n, and Gemini AI for alert triage, AI-assisted analysis, Telegram/email notification, and Threat Intelligence enrichment, tested against real attack simulations (Atomic Red Team).</p>
+                    <p class="project-detail-source" data-i18n="projects.soc.detail">An end-to-end SOAR workflow receives Wazuh alerts, deduplicates and enriches them with threat-intelligence data, then creates or updates cases in DFIR-IRIS. n8n coordinates the steps, Gemini assists with alert analysis, and notifications and incident summaries are sent to responders. The workflow was validated with Atomic Red Team simulations.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://app.notion.com/p/Stage-PFA-NearSecure-37db2b90e61580ab97b5f874b9f50a47?source=copy_link" class="gh-link">
@@ -651,6 +664,7 @@
                         <span class="tag tag-coral">IDS/IPS</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.suricata.desc">Deployment and hardening of Suricata in IPS mode via NFQueue on Azure, with log analysis (jq) and validated SSH brute-force blocking using Hydra.</p>
+                    <p class="project-detail-source" data-i18n="projects.suricata.detail">This project deploys Suricata on an Azure environment and configures it as an inline IPS using NFQueue. Rules and traffic handling are hardened and checked through log analysis with jq; controlled SSH brute-force test traffic is used to verify that matching connections are blocked.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://lnkd.in/p/egcKdWMN" class="gh-link">
@@ -662,19 +676,20 @@
 
             <div class="project-card">
                 <div class="project-thumb">
-                    <img src="images/anomaly-detection.png" alt="IoT Anomaly Detection" onerror="this.style.display='none'">
+                    <img src="images/anomaly-detection.png" alt="Satellite Telemetry Anomaly Detection" onerror="this.style.display='none'">
                     <svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>
                 </div>
                 <div class="project-body">
-                    <p class="project-title" data-i18n="projects.iot.title">Satelite telemetry Anomaly Detection System</p>
+                    <p class="project-title" data-i18n="projects.iot.title">Satellite Telemetry Anomaly Detection System</p>
                     <div class="project-tags">
                         <span class="tag tag-teal">IoT</span>
                         <span class="tag tag-coral">Machine Learning</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.iot.desc">Group project building an anomaly detection system for satellite telemetry measurements on an edge platform: ESP32 firmware and a quantized LSTM autoencoder (TFLite) served through FastAPI on a Raspberry Pi 5.</p>
+                    <p class="project-detail-source" data-i18n="projects.iot.detail">A group-built edge system monitors satellite telemetry measurements for anomalous behavior. ESP32 firmware gathers and forwards data to a Raspberry Pi 5, where a quantized LSTM autoencoder runs with TensorFlow Lite and is exposed through a FastAPI service for inference and integration.</p>
                 </div>
                 <div class="project-footer">
-                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/diallo-am" class="gh-link">
+                    <a target="_blank" rel="noopener noreferrer" href="https://lnkd.in/p/ecmt_qs2" class="gh-link" data-i18n="projects.view_project">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.165c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
                         View on GitHub
                     </a>
@@ -694,6 +709,7 @@
                         <span class="tag tag-teal">Cryptography</span>
                     </div>
                     <p class="project-desc" data-i18n="projects.crypto.desc">Custom-built hybrid encryption system combining AES and RSA for secure data storage and exchange.</p>
+                    <p class="project-detail-source" data-i18n="projects.crypto.detail">VaultGCSE2 combines symmetric AES encryption for protecting data with RSA public-key cryptography for securely handling key exchange. The project packages these primitives into an application for encrypting and decrypting files, demonstrating a hybrid approach that balances efficient data encryption with asymmetric key management.</p>
                 </div>
                 <div class="project-footer">
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/diallo-am/VaultGCSE2" class="gh-link">
@@ -931,7 +947,7 @@
                     </a>
                 </div>
  
-                <a data-i18n="contact.btn.download" href="docs/CV_DIALLO_Fr.pdf" download class="btn-download-cv">
+                <a data-i18n="contact.btn.download" data-cv-download href="docs/CV_DIALLO_Eng.pdf" download class="btn-download-cv">
                     <svg viewBox="0 0 24 24" width="15" height="15"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                     Download CV
                 </a>
@@ -950,6 +966,22 @@
         </div>
     </div>
     <div data-i18n="contact.copyright" class="copyright">Copyright © Diallo Abdoul-Moumouni</div>
+</div>
+
+<div id="project-detail-modal" class="project-detail-modal" aria-hidden="true">
+    <div class="project-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="project-detail-title">
+        <button type="button" class="project-detail-close" aria-label="Close project details">&times;</button>
+        <h2 id="project-detail-title"></h2>
+        <img id="project-detail-image" src="" alt="">
+        <div class="project-detail-stack">
+            <h3 data-i18n="projects.stack">Technologies</h3>
+            <div id="project-detail-tags" class="project-tags"></div>
+        </div>
+        <div class="project-detail-description">
+            <h3 data-i18n="projects.description">Description</h3>
+            <p id="project-detail-text"></p>
+        </div>
+    </div>
 </div>
 
 <div id="image-lightbox" class="image-lightbox" aria-hidden="true">
