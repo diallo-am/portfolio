@@ -131,8 +131,10 @@
   "certs.adas.title": "Advanced Driver Assistance Systems",
   "certs.adas.desc": "Sensors, systems study, testing and validation",
 
-  "certs.eng.title": "English for IT 2",
-  "certs.eng.desc": "Technical vocabulary, IT communication skills, Listening and speaking in tech context, Collaboration in global teams",
+  "certs.simulink.title": "Modeling and simulation with Simulink",
+  "certs.simulink.desc": "I learned to model and simulate systems with Simulink, applying design, control, and analysis to practical engineering projects.",
+  "certs.automotive_emb.title": "Introduction to Automotive Embedded Systems",
+  "certs.automotive_emb.desc": "I explored automotive embedded systems, microcontrollers, sensors, and software development to improve vehicle functionality, safety, and performance.",
   "certs.btn": "View all",
 
   "contact.title": "Contact me",

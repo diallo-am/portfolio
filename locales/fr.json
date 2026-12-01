@@ -132,8 +132,10 @@
   "certs.adas.title": "Systèmes Avancés d'Aide à la Conduite (ADAS)",
   "certs.adas.desc": "Capteurs, étude des systèmes, tests et validation",
 
-  "certs.eng.title": "English for IT 2",
-  "certs.eng.desc": "Vocabulaire technique, communication en informatique, écoute et expression orale en contexte technologique",
+  "certs.simulink.title": "Modélisation et simulation avec Simulink",
+  "certs.simulink.desc": "J'ai appris à modéliser et simuler des systèmes avec Simulink, en appliquant conception, contrôle et analyse à des projets d'ingénierie pratiques.",
+  "certs.automotive_emb.title": "Introduction aux systèmes embarqués automobiles",
+  "certs.automotive_emb.desc": "J'ai exploré les systèmes embarqués automobiles, les microcontrôleurs, les capteurs et le développement logiciel pour améliorer sécurité et performances des véhicules.",
   "certs.btn": "Voir tout",
 
   "contact.title": "Contactez-moi",
